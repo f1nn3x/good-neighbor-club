@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good Neighbor Club - concept mock-up</title>
+<style>
+:root{
+  --bg:#070b10; --panel:#0c1218; --surface:#141c25; --surface2:#1b2531; --line:#263444;
+  --text:#eef3f7; --muted:#8c9db0; --teal:#3bcbd4; --teal-ink:#04262a;
+  --purple:#a67bff; --gold:#fca943; --pink:#ff6b93; --green:#5ad68a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(1200px 600px at 50% -10%,#13222e 0,var(--bg) 60%) fixed;color:var(--text);
+  font:14px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:16px 16px 28px;gap:14px}
+.top{width:100%;max-width:760px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wm{font-weight:800;font-style:italic;letter-spacing:-.02em;font-size:20px;line-height:1;white-space:nowrap}
+.wm b{color:var(--teal);font-weight:800}
+.wm.sm{font-size:16px}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:10px;font-style:normal;font-weight:600}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--teal);color:var(--teal-ink)}
+.wrap{display:flex;gap:28px;align-items:flex-start;justify-content:center;width:100%;max-width:760px;flex-wrap:wrap}
+
+/* phone */
+.phone{position:relative;flex:none;width:390px;max-width:100%;height:min(800px,calc(100vh - 100px));min-height:560px;background:var(--panel);
+  border:10px solid #020406;border-radius:46px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px #1c2733;overflow:hidden;display:flex;flex-direction:column}
+.status{height:36px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 5px;font-size:13px;font-weight:600}
+.status i{display:inline-block;width:22px;height:10px;border:1.5px solid var(--text);border-radius:3px;position:relative;opacity:.9}
+.status i:after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:var(--text);border-radius:1px}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:22px}
+.view::-webkit-scrollbar,.hscroll::-webkit-scrollbar,.chipsrow::-webkit-scrollbar{display:none}
+.tabs{flex:none;display:flex;border-top:1px solid var(--line);background:#0a0f15;padding:6px 6px 14px}
+.tabs button{all:unset;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:10.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.tabs button.on{color:var(--teal)}
+.ic{width:22px;height:22px;flex:none}
+.toast{position:absolute;left:18px;right:18px;bottom:86px;background:#f1f6f9;color:#0b1218;font-size:13px;font-weight:600;padding:11px 14px;border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s;z-index:5;text-align:center}
+.toast.on{opacity:1;transform:none}
+
+/* shared */
+.pad{padding:6px 18px 0}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.stack{display:flex;flex-direction:column;gap:12px}
+.mutedsm{color:var(--muted);font-size:12px;font-weight:400}
+.eyebrow{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;background:var(--teal);color:var(--teal-ink);font-weight:700;font-size:14px;padding:11px 16px;border-radius:12px;text-align:center}
+.btn.block{display:block;width:100%;margin-top:14px}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:10px}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.link{all:unset;cursor:pointer;color:var(--teal);font-size:13px;font-weight:600}
+.by{all:unset;cursor:pointer;color:var(--teal);font-weight:600}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(5,10,15,.55);border:1px solid rgba(255,255,255,.25)}
+.iconbtn{all:unset;cursor:pointer;position:relative;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--surface)}
+.iconbtn .dot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--purple);border:2px solid var(--surface)}
+.sech{display:flex;justify-content:space-between;align-items:baseline;padding:22px 18px 10px}
+.sech h2{font-size:16px;font-weight:700}
+.sub{font-size:14px;font-weight:700;margin:20px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ptitle{font-size:24px;font-weight:800;margin:8px 0 12px}
+.hscroll{display:flex;gap:12px;overflow-x:auto;padding:0 18px 4px;scrollbar-width:none;user-select:none;cursor:grab}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* home */
+.greet{font-size:20px;font-weight:600;line-height:1.2;margin:14px 0 12px}
+.greet b{color:var(--teal);font-size:26px;font-weight:800}
+.deal{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.deal b{color:var(--text);font-size:13px}
+.deal .dealic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--gold);color:#2a1800;display:grid;place-items:center;font-weight:800;font-size:16px}
+.deal span:nth-child(2){flex:1}
+.hero{border-radius:18px;padding:22px 18px 18px;min-height:176px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:8px;
+  background:radial-gradient(90% 70% at 80% 0%,rgba(255,255,255,.3),transparent 60%),linear-gradient(180deg,transparent 30%,rgba(5,8,12,.8)),linear-gradient(135deg,#5a2bd6,#c0338f 55%,#17304a)}
+.hero h1{font-size:25px;line-height:1.05;text-transform:uppercase;font-weight:800;letter-spacing:.01em}
+.hero p{font-size:13px;color:#dbe4ec;margin-bottom:4px}
+.scard{all:unset;box-sizing:border-box;flex:none;width:172px;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.poster{height:108px;display:flex;align-items:flex-end;padding:10px;font-weight:800;text-transform:uppercase;font-size:14px;line-height:1.05}
+.scard .meta{padding:9px 10px 11px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.scard .meta b{display:block;color:var(--text);font-size:11.5px;font-weight:700;white-space:nowrap}
+.scard .meta span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scard .meta em{font-style:normal;color:var(--teal);font-weight:700}
+.shirtcard{display:flex;gap:14px;align-items:center;padding:14px;margin:0 18px}
+.shirtcard.flat{margin:0}
+.shirt{width:104px;flex:none}
+.shirtcard div{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.shirtcard div b{font-size:15px}
+.acard{all:unset;box-sizing:border-box;flex:none;width:118px;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.acard .thumb{height:96px}
+.acard span{display:block;padding:8px 9px 10px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.acard b{display:block;color:var(--text);font-size:12px}
+.sponsor{margin-top:18px;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;border:1px dashed #33465a;font-size:12px;color:var(--muted)}
+.sponsor .logo{flex:none;width:40px;height:40px;border-radius:10px;background:#3a2412;color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:13px}
+.sponsor b{color:var(--text);font-size:13px;display:block}
+
+/* shows */
+.chipsrow{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 4px}
+.chip{all:unset;cursor:pointer;flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--muted);background:var(--surface)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
+.srow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;width:100%;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.dateblk{flex:none;width:52px;display:flex;flex-direction:column;align-items:center;padding:7px 0;border-radius:10px;background:var(--surface2);line-height:1.1}
+.dateblk i{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.dateblk i.now{color:var(--gold)}
+.dateblk b{font-size:20px;font-weight:800}
+.sinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--muted)}
+.sinfo b{color:var(--text);font-size:14px}
+.sinfo .age{margin-top:4px;align-self:flex-start;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid var(--line)}
+.sprice{flex:none;text-align:right;font-size:10.5px;color:var(--muted);line-height:1.2}
+.sprice b{display:block;font-size:16px;color:var(--teal)}
+.empty{padding:28px 18px;text-align:center;color:var(--muted)}
+
+/* detail */
+.dhead{height:210px;position:relative;display:flex;align-items:flex-end;padding:16px 18px}
+.dhead.short{height:132px}
+.back{all:unset;cursor:pointer;position:absolute;top:10px;left:14px;width:36px;height:36px;border-radius:50%;background:rgba(5,10,15,.6);display:grid;place-items:center}
+.dtitle h1{font-size:26px;line-height:1.05;text-transform:uppercase;font-weight:800;margin-top:8px}
+.facts{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.facts li{display:flex;gap:10px;align-items:center}
+.facts .ic{width:18px;height:18px;color:var(--teal)}
+.lineup{display:flex;flex-wrap:wrap;gap:8px}
+.lineup span{padding:6px 11px;border-radius:999px;background:var(--surface2);font-size:12.5px;font-weight:600}
+.tier{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 13px;margin-bottom:8px;
+  background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px}
+.tier.on{border-color:var(--c);background:var(--surface2);box-shadow:0 0 0 1px var(--c)}
+.tier b{display:block;font-size:14px}
+.tier small{color:var(--muted);font-size:12px}
+.tier strong{font-size:17px;color:var(--c);white-space:nowrap}
+.teal{--c:var(--teal)} .purple{--c:var(--purple)} .gold{--c:var(--gold)} .pink{--c:var(--pink)} .grey{--c:#6c7f93}
+.memrow,.qty,.total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;border-top:1px solid var(--line)}
+.memrow{margin-top:14px}
+.memrow b,.total span{display:block;font-size:14px;font-weight:700}
+.memrow small,.total small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.switch{all:unset;cursor:pointer;flex:none;width:44px;height:26px;border-radius:999px;background:#33465a;position:relative;transition:.15s}
+.switch i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}
+.switch.on{background:var(--teal)} .switch.on i{left:21px}
+.stepper{display:inline-flex;align-items:center;gap:14px}
+.stepper button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-weight:700;font-size:16px}
+.total b{font-size:24px;font-weight:800}
+
+/* arts */
+.search{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:13px;margin-bottom:12px}
+.search .ic{width:18px;height:18px}
+.auc{display:flex}
+.auc .thumb{flex:none;width:112px;min-height:150px}
+.aucinfo{flex:1;min-width:0;padding:11px 12px 12px;display:flex;flex-direction:column;gap:2px;font-size:12px}
+.aucinfo > b{font-size:15px}
+.aucinfo small{color:var(--muted);font-size:11.5px;display:block}
+.aucrow{display:flex;justify-content:space-between;margin:8px 0 10px}
+.aucrow strong{font-size:17px}
+.aucrow em{font-style:normal;font-weight:700;font-size:13px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px}
+.grid.nopad{padding:0}
+.item .thumb{height:118px;position:relative}
+.item[data-toast],.search{cursor:pointer}
+.item .cat{position:absolute;top:8px;left:8px}
+.item > span{display:block;padding:9px 10px 11px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.item b{display:block;color:var(--text);font-size:12.5px}
+.item em{font-style:normal;color:var(--text);font-weight:700;font-size:13px}
+
+/* club */
+.clubhero{padding:26px 18px 22px;background:radial-gradient(80% 90% at 85% 0%,rgba(59,203,212,.35),transparent 60%),linear-gradient(160deg,#10283a,#0c1218)}
+.clubhero h1{font-size:27px;line-height:1.05;text-transform:uppercase;font-weight:800;margin:12px 0 8px}
+.clubhero p{color:#c9d5df;font-size:13.5px}
+.plan{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:13px 14px;margin-bottom:10px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px}
+.plan.on{background:var(--surface2);border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.plan .ph{display:flex;justify-content:space-between;align-items:baseline}
+.plan .ph b{font-size:16px}
+.plan .ph strong{font-size:18px}
+.plan .ph strong small{font-size:12px;color:var(--muted);font-weight:400}
+.plan .flag{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.plan ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#c4d0db}
+.plan li{padding-left:18px;position:relative}
+.plan li:before{content:"";position:absolute;left:2px;top:5px;width:8px;height:4px;border-left:2px solid var(--c);border-bottom:2px solid var(--c);transform:rotate(-45deg)}
+.impact{padding:14px;margin-top:6px}
+.triple{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.triple b{display:block;font-size:20px;font-weight:800;color:var(--text)}
+
+/* profile */
+.prof .avatar{width:76px;height:76px;border-radius:50%;border:4px solid var(--panel);margin-top:-44px;position:relative;display:grid;place-items:center;font-weight:800;font-size:24px;color:#0b1218}
+.prof h1{font-size:22px;font-weight:800;margin-top:8px}
+.prof .row{margin:12px 0 4px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;font-size:11.5px;color:var(--muted)}
+.stats3 b{display:block;font-size:18px;color:var(--text)}
+.bio{font-size:13px;color:#c9d5df}
+
+/* artist app */
+.rolepill{font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--purple);color:#160a33;margin-left:6px;vertical-align:2px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{padding:12px 13px}
+.kpi span{font-size:12px;color:var(--muted)}
+.kpi b{display:block;font-size:24px;font-weight:800;line-height:1.15;margin-top:2px}
+.kpi small{font-size:11.5px;color:var(--muted)}
+.kpi small i{font-style:normal;color:var(--green);font-weight:700}
+.chartcard{padding:14px 14px 10px;margin-top:10px}
+.plot{position:relative;height:120px;margin:16px 0 0 30px;border-bottom:1px solid #3a4c60;display:flex;align-items:flex-end}
+.gl{position:absolute;left:0;right:0;border-top:1px solid #1f2b38}
+.gl span{position:absolute;left:-30px;top:-7px;font-size:10px;color:var(--muted)}
+.col{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative;z-index:1}
+.bar{width:16px;background:var(--teal);border-radius:4px 4px 0 0;opacity:.9}
+.col:hover .bar{opacity:1;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--teal)}
+.col .tip{position:absolute;bottom:calc(var(--h) + 8px);left:50%;transform:translateX(-50%);background:#f1f6f9;color:#0b1218;font-size:11px;font-weight:700;padding:4px 7px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none}
+.col:hover .tip,.col.last .tip{opacity:1}
+.col.last .tip{background:none;color:var(--text);padding:0;bottom:calc(var(--h) + 4px)}
+.col.last:hover .tip{background:none}
+.xax{display:flex;justify-content:space-between;margin:5px 0 0 30px;font-size:10px;color:var(--muted)}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qa button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:11px;font-weight:600;text-align:center}
+.qa .ic{color:var(--teal)}
+.ref{display:flex;gap:12px;align-items:center;padding:13px;margin-top:14px;font-size:12px;color:var(--muted)}
+.ref b{display:block;color:var(--text);font-size:14px}
+.qr{flex:none;width:58px;height:58px;border-radius:8px;background:
+  conic-gradient(#0b1218 25%,#f1f6f9 0 50%,#0b1218 0 75%,#f1f6f9 0) 0 0/14px 14px;border:5px solid #f1f6f9}
+.opp{display:flex;gap:12px;align-items:center;padding:12px}
+.opp .thumb{flex:none;width:46px;height:46px;border-radius:10px}
+.opp div{flex:1;min-width:0;font-size:12px;color:var(--muted)}
+.opp div b{display:block;color:var(--text);font-size:13.5px}
+.opp .kind{display:inline-block;margin-top:4px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.paybig{padding:18px 16px;background:linear-gradient(150deg,#12303a,#141c25)}
+.paybig b{display:block;font-size:34px;font-weight:800;line-height:1.1;margin:4px 0}
+.lines{list-style:none;margin-top:4px}
+.lines li{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
+.lines li small{display:block;color:var(--muted);font-size:11.5px}
+.lines li b{white-space:nowrap}
+.note{padding:13px 14px;margin-top:14px;font-size:12.5px;color:#c9d5df;border-left:3px solid var(--teal)}
+.note b{color:var(--text)}
+
+/* side notes */
+.notes{flex:1;min-width:240px;max-width:320px;font-size:13px;color:#b9c6d2;padding-top:6px}
+.notes h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.notes ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.notes li{padding-left:14px;border-left:2px solid var(--line)}
+.notes b{color:var(--text)}
+@media (max-width:720px){.notes{max-width:390px}}
+@media (max-width:520px){.tag{display:none}.top{flex-wrap:nowrap}.top .wm{font-size:17px}.seg button{padding:6px 11px;font-size:12.5px}.stage{padding-top:12px;gap:10px}.phone{height:min(800px,calc(100vh - 72px))}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <header class="top">
+    <div class="wm">good <b>neighbor</b> club<span class="tag">concept mock-up</span></div>
+    <div class="seg" id="seg">
+      <button data-mode="fan" class="on">Fan app</button>
+      <button data-mode="artist">Artist app</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="phone" id="phone">
+      <div class="status"><span id="clock">9:41</span><i></i></div>
+      <main class="view" id="view"></main>
+      <div class="toast" id="toast"></div>
+      <nav class="tabs" id="tabs"></nav>
+    </div>
+    <aside class="notes">
+      <h2>What you are looking at</h2>
+      <ul>
+        <li><b>Fan app.</b> Home, Shows with ticket tiers, Local Arts with timed auctions, and the Club membership.</li>
+        <li><b>Artist app.</b> Use the switch at the top to see the dashboard, opportunities and payouts.</li>
+        <li><b>Tap around.</b> Shows open a ticket screen, featured artists open profiles, and the filters, bids and tier pickers respond.</li>
+        <li><b>Sample data only.</b> Every name, venue, price and number is a placeholder.</li>
+        <li><b>Not built here.</b> Checkout, sign-up, the ad network and reward credits.</li>
+        <li><b>Placeholder wordmark.</b> Plain text stands in for the real logo.</li>
+      </ul>
+    </aside>
+  </div>
+</div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const state = { mode:'fan', tab:'home', detail:null, saved:0, filter:'All', artsTab:'All', tier:'good',
+  member:true, qty:1, ticket:0, following:{}, applied:{}, bids:{} };
+
+/* ---------- helpers ---------- */
+const ICONS = {
+  home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',
+  ticket:'<path d="M3.500 6.500h17v3.400a2.100 2.100 0 0 0 0 4.200v3.400h-17v-3.400a2.100 2.100 0 0 0 0-4.200z"/><path d="M14.500 8.500v7" stroke-dasharray="1.6 2"/>',
+  palette:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-.9 2-1.8 0-1.500-1-1.700-1-3 0-1 .8-1.700 2-1.700h2a3.500 3.500 0 0 0 3.500-3.500c0-3.900-3.800-7-8.500-7z"/><circle cx="7.800" cy="11" r=".9"/><circle cx="10.500" cy="7.500" r=".9"/><circle cx="14.800" cy="7.800" r=".9"/>',
+  star:'<path d="m12 3.500 2.600 5.300 5.900.9-4.300 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800L3.500 9.700l5.900-.9z"/>',
+  bell:'<path d="M6 16.500V11a6 6 0 1 1 12 0v5.500l1.500 2h-15z"/><path d="M10 20.500a2 2 0 0 0 4 0"/>',
+  back:'<path d="M14.500 5.500 8 12l6.500 6.500"/>',
+  chev:'<path d="m9.500 5.500 6.500 6.500-6.500 6.500"/>',
+  search:'<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>',
+  cal:'<rect x="4" y="5.500" width="16" height="14.500" rx="2"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>',
+  clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',
+  pin:'<path d="M12 21s6.500-5.600 6.500-11a6.500 6.500 0 0 0-13 0c0 5.400 6.500 11 6.500 11z"/><circle cx="12" cy="10" r="2.300"/>',
+  chart:'<path d="M4 20h16"/><path d="M7 20v-6M12 20V6M17 20v-9"/>',
+  brief:'<rect x="3.500" y="7.500" width="17" height="12" rx="2"/><path d="M9 7.500V5.500h6v2M3.500 13h17"/>',
+  wallet:'<rect x="3.500" y="6" width="17" height="13" rx="2.500"/><path d="M15.500 12.500h5v-3h-5a1.500 1.500 0 0 0 0 3z"/>',
+  upload:'<path d="M12 16V5M7.500 9.500 12 5l4.500 4.500M5 19.500h14"/>',
+  megaphone:'<path d="M4 10v4l3 .5 8 4V5.500l-8 4z"/><path d="M18 9.500a3.500 3.500 0 0 1 0 5"/>',
+  users:'<circle cx="9" cy="9" r="3.200"/><path d="M3.500 19a5.500 5.500 0 0 1 11 0"/><path d="M15.500 6.200a3.200 3.200 0 0 1 0 5.600M17 14.300a5.500 5.500 0 0 1 3.500 4.700"/>'
+};
+const icon = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+const money = n => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2));
+function rng(seed){ let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+function art(seed, pal){
+  const r = rng(seed), layers = [];
+  for (let i = 0; i < 10; i++){
+    const c = pal[Math.floor(r() * pal.length)], x = Math.round(r() * 100), y = Math.round(r() * 100), z = Math.round(6 + r() * 24);
+    layers.push(`radial-gradient(circle at ${x}% ${y}%, ${c} 0 ${z}%, transparent ${z + (i % 3 ? 1 : 9)}%)`);
+  }
+  layers.push(`linear-gradient(${Math.round(r() * 360)}deg, ${pal[0]}, ${pal[pal.length - 1]})`);
+  return layers.join(',');
+}
+const poster = s => `radial-gradient(120% 80% at 50% -10%, rgba(255,255,255,.3), transparent 55%), linear-gradient(180deg, transparent 35%, rgba(5,8,12,.88)), linear-gradient(150deg, ${s.pal[0]}, ${s.pal[1]} 55%, ${s.pal[2]})`;
+
+/* ---------- dates: always relative to today ---------- */
+const NOW = new Date();
+const addDays = n => { const d = new Date(NOW); d.setDate(d.getDate() + n); return d; };
+const nextOn = wd => { let k = 0; while (addDays(k).getDay() !== wd) k++; return k; };
+const friOff = nextOn(5), satOff = nextOn(6), sunOff = nextOn(0), toSunday = (7 - NOW.getDay()) % 7;
+const dayOff = d => Math.round((new Date(d).setHours(0, 0, 0, 0) - new Date(NOW).setHours(0, 0, 0, 0)) / 864e5);
+const mins = t => { const m = t.match(/(\d+):(\d+) (AM|PM)/); return (+m[1] % 12 + (m[3] === 'PM' ? 12 : 0)) * 60 + +m[2]; };
+const isToday = d => d.toDateString() === NOW.toDateString();
+const dow = d => d.toLocaleDateString('en-US', { weekday:'short' }).toUpperCase();
+const mon = d => d.toLocaleDateString('en-US', { month:'short' }).toUpperCase();
+const longDate = d => d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+const partOfDay = () => { const h = NOW.getHours(); return h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'; };
+
+/* ---------- sample data ---------- */
+const shows = [
+  { id:'round', title:'Lake Effect Songwriters Round', kind:'Folk + Americana', date:addDays(0), time:'7:30 PM', doors:'7:00 PM', venue:'The Grain Mill', from:10, ages:'All ages',
+    pal:['#e0803a','#8a3b2a','#231018'], acts:['Wren Halloran','Dmitri Vale','The Porch Lights'] },
+  { id:'artsound', title:'Art + Sound Night', kind:'Gallery opening + live sets', date:addDays(friOff), time:'6:00 PM', doors:'5:30 PM', venue:'Silo Row Gallery', from:0, ages:'All ages',
+    pal:['#2fb5a8','#2a5f9e','#101a33'], acts:['Marisol Okafor','DJ Pierogi Moon','Thea Brandt'] },
+  { id:'iron', title:'Iron Sessions Vol. 7', kind:'Indie rock + soul', date:addDays(satOff), time:'8:00 PM', doors:'7:00 PM', venue:'The Iron Warehouse', from:15, ages:'18+',
+    pal:['#7b2ff7','#d1267f','#1a0b2e'], acts:['Velvet Freight','The Lake Effect Choir','Juno Markham'] },
+  { id:'punk', title:'Snow Day Punk Matinee', kind:'Punk + garage', date:addDays(sunOff), time:'2:00 PM', doors:'1:30 PM', venue:'Studio 716', from:8, ages:'All ages',
+    pal:['#e03e52','#70224e','#160d1d'], acts:['Salt Truck','Bad Parallel Parkers','Wing Night'] },
+  { id:'beat', title:'Rust Belt Beat Night', kind:'Hip-hop + producers', date:addDays(friOff + 7), time:'9:00 PM', doors:'8:00 PM', venue:'Studio 716', from:12, ages:'21+',
+    pal:['#f0a22e','#b8452c','#1d1210'], acts:['Kase Ellicott','Northside Nia','Loop Garden'] },
+  { id:'jazz', title:'Late Set Jazz Night', kind:'Jazz + neo soul', date:addDays(satOff + 7), time:'7:00 PM', doors:'6:30 PM', venue:'Elmwood Social Hall', from:22, ages:'All ages',
+    pal:['#2d6fd6','#27337a','#0d1126'], acts:['The Lowlight Quintet','Amara Lowe Trio'] }
+].sort((a, b) => a.date - b.date || mins(a.time) - mins(b.time));
+const tn = s => mins(s.time) < 1020 ? 'Today' : 'Tonight';
+const matches = (s, f) => f === 'All' || (f === 'Tonight' && isToday(s.date))
+  || (f === 'This weekend' && [5, 6, 0].includes(s.date.getDay()) && dayOff(s.date) <= toSunday)
+  || (f === 'Under $20' && s.from < 20) || (f === 'All ages' && s.ages === 'All ages');
+
+function tiersFor(s){
+  if (!s.from) return [{ name:'Free RSVP', desc:'Reserve a spot. Tips for the artists welcome.', price:0, c:'teal' }];
+  return [
+    { name:'General Admission', desc:'Entry to the show. Standing room.', price:s.from, c:'teal' },
+    { name:'GA + Early Entry', desc:'In 30 minutes early. Best spot on the rail.', price:s.from + 7, c:'purple' },
+    { name:'VIP', desc:'Express entry, merch voucher and lounge access.', price:s.from * 2 + 10, c:'gold' }
+  ];
+}
+
+const P = {
+  a:['#ff5c8a','#fca943','#3bcbd4','#7b5cff','#182335'],
+  b:['#3bcbd4','#eec195','#2a5f9e','#fca943','#0f2233'],
+  c:['#d9d2c4','#59636e','#fca943','#22303d','#0d1319'],
+  d:['#a67bff','#ff6b93','#2fb5a8','#20123f','#120a24'],
+  e:['#e03e52','#fca943','#f4e9d8','#3a2030','#161018']
+};
+const artists = {
+  marisol:{ name:'Marisol Okafor', role:'Painter + muralist', seed:11, pal:P.a, followers:412, pieces:28, shows:6,
+    bio:'Big color, bigger walls. Marisol paints the grain elevators, corner stores and lake skies she grew up around.',
+    works:[['Grain Elevator Bloom','Auction live'],['Thaw on the Niagara','$275'],['Corner Store Saints','$420'],['Lake Sky No. 4','Print $35']] },
+  dez:{ name:'Dez Kowalczyk', role:'Photographer', seed:23, pal:P.c, followers:268, pieces:41, shows:3,
+    bio:'Night shifts, snowbanks and neon. Dez shoots the city after everyone else has gone home.',
+    works:[['Night Shift, Seneca St.','Auction live'],['Plow Line','Print $40'],['Last Call','Print $40'],['Blue Hour, Outer Harbor','$160']] },
+  thea:{ name:'Thea Brandt', role:'Ceramics + sculpture', seed:37, pal:P.b, followers:193, pieces:17, shows:4,
+    bio:'Hand-thrown, wood-fired and a little crooked on purpose. Thea makes the mug you reach for first.',
+    works:[['Tidewater Vessel','Auction live'],['Morning Mug','$32'],['Salt Cellar Pair','$28'],['Low Bowl','$64']] }
+};
+const H = 3600e3;
+const auctions = [
+  { id:'a1', artist:'marisol', title:'Grain Elevator Bloom', medium:'Acrylic on canvas, 24 x 30 in', bid:350, ends:Date.now() + 52.2 * H, seed:11, pal:P.a },
+  { id:'a2', artist:'dez', title:'Night Shift, Seneca St.', medium:'Archival print, 1 of 5', bid:180, ends:Date.now() + 31.4 * H, seed:23, pal:P.c },
+  { id:'a3', artist:'thea', title:'Tidewater Vessel', medium:'Wood-fired stoneware', bid:275, ends:Date.now() + 81.7 * H, seed:37, pal:P.b }
+];
+const shop = [
+  { title:'Lake Sky No. 4', by:'Marisol Okafor', cat:'Prints', price:35, seed:51, pal:P.a },
+  { title:'716 Skyline Tee', by:'North Park Thread Co.', cat:'Apparel', price:28, seed:62, pal:P.e },
+  { title:'Slow Thaw (vinyl LP)', by:'Velvet Freight', cat:'Music', price:24, seed:73, pal:P.d },
+  { title:'Plow Line', by:'Dez Kowalczyk', cat:'Prints', price:40, seed:84, pal:P.c },
+  { title:'Good Neighbors Tote', by:'North Park Thread Co.', cat:'Apparel', price:18, seed:95, pal:P.b },
+  { title:'Porch Tapes Vol. 2', by:'Wren Halloran', cat:'Music', price:12, seed:106, pal:P.e }
+];
+const plans = [
+  { id:'free', name:'Neighbor', price:0, c:'grey', perks:['Browse artists and shop the marketplace','Earn reward credits from sponsor offers','Weekly local newsletter'] },
+  { id:'friend', name:'Friend', price:12, c:'teal', perks:['Everything in Neighbor','15% off tickets at participating shows','Early ticket access and event alerts','Discounts at local businesses'] },
+  { id:'good', name:'Good Neighbor', price:29, c:'purple', flag:'Includes the monthly shirt', perks:['Everything in Friend','A new T-shirt each month by a local artist','A shirt and socks donated in your name','Exclusive product drops'] },
+  { id:'patron', name:'Patron', price:59, c:'gold', perks:['Everything in Good Neighbor','Private events and private auctions','VIP upgrades at member shows','Preferred studio access'] }
+];
+const by = k => 'Apply by ' + addDays(k).toLocaleDateString('en-US', { month:'short', day:'numeric' });
+const opps = [
+  { id:'o1', title:'Art + Music Showcase', where:'The Iron Warehouse', kind:'Show', due:by(9), seed:5, pal:P.d },
+  { id:'o2', title:'Winter Group Exhibition', where:'Silo Row Gallery', kind:'Open call', due:by(14), seed:6, pal:P.b },
+  { id:'o3', title:'Album Cover Art Collab', where:'Velvet Freight', kind:'Collab', due:'Rolling', seed:7, pal:P.a },
+  { id:'o4', title:'Neighborhood Mural Grant', where:'Up to $2,500', kind:'Grant', due:by(21), seed:8, pal:P.e },
+  { id:'o5', title:'Teach a Class in the 716', where:'Studio 716', kind:'Teaching', due:'Rolling', seed:9, pal:P.c }
+];
+const weekly = [180, 240, 150, 310, 265, 290, 330, 363];
+
+/* ---------- pieces ---------- */
+const SHIRT = `<svg class="shirt" viewBox="0 0 120 108" aria-hidden="true">
+  <path d="M38 6 20 14 4 34l16 13 8-8v63h64V39l8 8 16-13-16-20-18-8c-4 10-16 14-22 14S42 16 38 6z" fill="#efe6d6" stroke="#b8ab95" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="60" cy="58" r="21" fill="#182335"/>
+  <circle cx="52" cy="52" r="10" fill="#ff5c8a"/><circle cx="68" cy="56" r="9" fill="#3bcbd4"/><circle cx="58" cy="68" r="8" fill="#fca943"/>
+  <circle cx="72" cy="70" r="4" fill="#7b5cff"/><circle cx="48" cy="67" r="3" fill="#efe6d6"/>
+</svg>`;
+const sponsor = () => `<div class="sponsor"><span class="logo">KS</span><span><b>Kettle Street Coffee</b>Sponsored. 100% of this ad goes to local artists.</span></div>`;
+const showCard = s => `<button class="scard" data-show="${s.id}">
+  <div class="poster" style="background:${poster(s)}">${s.title}</div>
+  <div class="meta"><b>${isToday(s.date) ? tn(s).toUpperCase() : dow(s.date) + ', ' + mon(s.date) + ' ' + s.date.getDate()} · ${s.time}</b><span>${s.venue}</span><em>${s.from ? 'From ' + money(s.from) : 'Free'}</em></div>
+</button>`;
+const showRow = s => `<button class="srow" data-show="${s.id}">
+  <span class="dateblk">${isToday(s.date) ? '<i class="now">' + tn(s).toUpperCase() + '</i>' : '<i>' + dow(s.date) + '</i>'}<b>${s.date.getDate()}</b><i>${mon(s.date)}</i></span>
+  <span class="sinfo"><b>${s.title}</b><span>${s.kind}</span><span>${s.venue} · ${s.time}</span><span class="age">${s.ages}</span></span>
+  <span class="sprice">${s.from ? 'from<b>' + money(s.from) + '</b>' : '<b>Free</b>'}</span>
+</button>`;
+function left(ts){
+  let m = Math.max(0, Math.floor((ts - Date.now()) / 60000));
+  const d = Math.floor(m / 1440); m -= d * 1440; const h = Math.floor(m / 60); m -= h * 60;
+  return `${d}d ${h}h ${m}m`;
+}
+const aucCard = a => { const bid = a.bid + (state.bids[a.id] || 0); return `<div class="auc card">
+  <div class="thumb" style="background:${art(a.seed, a.pal)}"></div>
+  <div class="aucinfo"><button class="by" data-artist="${a.artist}">${artists[a.artist].name}</button><b>${a.title}</b><small>${a.medium}</small>
+    <div class="aucrow"><span><small>Current bid</small><strong>${money(bid)}</strong></span><span><small>Ends in</small><em data-ends="${a.ends}">${left(a.ends)}</em></span></div>
+    <button class="btn sm" data-bid="${a.id}">Bid ${money(bid + 25)}</button></div></div>`; };
+const shopCard = i => `<div class="item card" data-toast="The product page would open here."><div class="thumb" style="background:${art(i.seed, i.pal)}"><span class="pill cat">${i.cat}</span></div>
+  <span><b>${i.title}</b>${i.by}<br><em>${money(i.price)}</em></span></div>`;
+
+/* ---------- fan screens ---------- */
+const fan = {
+  home(){ return `
+  <div class="pad">
+    <div class="row between"><div class="wm sm">good <b>neighbor</b> club</div>
+      <button class="iconbtn" data-toast="Notifications would open here." aria-label="Notifications">${icon('bell')}<i class="dot"></i></button></div>
+    <p class="greet">Good ${partOfDay()},<br><b>Brandon</b></p>
+    <button class="deal" data-toast="Member deals from local businesses would open here."><span class="dealic">%</span><span><b>Member deal nearby</b><br>$2 off pours at Harbor &amp; Rye Taproom tonight</span>${icon('chev')}</button>
+    <div class="hero"><h1>Support local.<br>Create culture.</h1><p>Original music, art and makers from the 716.</p><button class="btn sm" data-tab="shows">Find a show</button></div>
+  </div>
+  <div class="sech"><h2>Coming up near you</h2><button class="link" data-tab="shows">See all</button></div>
+  <div class="hscroll">${shows.slice(0, 4).map(showCard).join('')}</div>
+  <div class="sech"><h2>This month's club shirt</h2><button class="link" data-tab="club">The Club</button></div>
+  <div class="shirtcard card">${SHIRT}<div><b>Grain Elevator Bloom</b><span>Designed by <button class="by" data-artist="marisol">Marisol Okafor</button></span>
+    <span class="mutedsm">Members get one. A second shirt and a pair of socks are donated.</span></div></div>
+  <div class="sech"><h2>Local art highlights</h2><button class="link" data-tab="arts">See all</button></div>
+  <div class="hscroll">${Object.entries(artists).map(([id, a]) => `<button class="acard" data-artist="${id}"><div class="thumb" style="background:${art(a.seed, a.pal)}"></div><span><b>${a.name}</b>${a.role}</span></button>`).join('')}</div>
+  <div class="pad">${sponsor()}</div>`; },
+
+  shows(){
+    const f = state.filter, list = shows.filter(s => matches(s, f));
+    return `<div class="pad"><h1 class="ptitle">Shows</h1></div>
+    <div class="chipsrow">${['All','Tonight','This weekend','Under $20','All ages'].map(c => `<button class="chip ${c === f ? 'on' : ''}" data-filter="${c}">${c}</button>`).join('')}</div>
+    <div class="pad stack" style="padding-top:14px">${list.length ? list.map(showRow).join('') : '<p class="empty">Nothing matches that filter yet.</p>'}</div>
+    <div class="pad">${sponsor()}</div>`; },
+
+  arts(){
+    const t = state.artsTab, items = shop.filter(i => t === 'All' || i.cat === t), showA = t === 'All' || t === 'Auctions';
+    return `<div class="pad"><h1 class="ptitle">Local Arts</h1>
+      <div class="search" data-toast="Search would open here.">${icon('search')}<span>Search artists, pieces, styles</span></div></div>
+    <div class="chipsrow">${['All','Auctions','Prints','Apparel','Music'].map(c => `<button class="chip ${c === t ? 'on' : ''}" data-arts="${c}">${c}</button>`).join('')}</div>
+    ${showA ? `<div class="sech"><h2>Up for auction</h2><span class="mutedsm">Ending soon</span></div><div class="pad stack" style="padding-top:0">${[...auctions].sort((a, b) => a.ends - b.ends).map(aucCard).join('')}</div>` : ''}
+    ${items.length ? `<div class="sech"><h2>Shop local</h2><span class="mutedsm">${items.length} items</span></div><div class="grid">${items.map(shopCard).join('')}</div>` : ''}`; },
+
+  club(){
+    const cur = plans.find(p => p.id === state.tier);
+    return `<div class="clubhero"><span class="pill">Membership</span><h1>One membership.<br>One community.</h1><p>Your pass to the local art, music and small business scene.</p></div>
+    <div class="pad">
+      <h3 class="sub">This month's shirt</h3>
+      <div class="shirtcard flat card">${SHIRT}<div><b>Grain Elevator Bloom</b><span>Designed by <button class="by" data-artist="marisol">Marisol Okafor</button></span>
+        <span class="mutedsm">A different local artist every month.</span></div></div>
+      <h3 class="sub">Choose your tier <span class="mutedsm">Sample pricing, not final</span></h3>
+      ${plans.map(p => `<button class="plan ${p.c} ${p.id === state.tier ? 'on' : ''}" data-tier="${p.id}">
+        <span class="ph"><b>${p.name}</b><strong>${p.price ? money(p.price) + '<small> / month</small>' : 'Free'}</strong></span>
+        ${p.flag ? `<span class="flag">${p.flag}</span>` : ''}
+        <ul>${p.perks.map(x => `<li>${x}</li>`).join('')}</ul></button>`).join('')}
+      <div class="impact card"><span class="eyebrow">Community giving · sample numbers</span>
+        <div class="triple"><span><b>1,240</b>shirts donated</span><span><b>1,240</b>pairs of socks</span><span><b>86</b>local artists paid</span></div></div>
+      <button class="btn block" data-toast="Mock-up only. Sign-up would start here.">${cur.price ? 'Join as ' + cur.name + ' for ' + money(cur.price) + ' / month' : 'Join free as a Neighbor'}</button>
+    </div>`; }
+};
+
+const detail = {
+  show(id){
+    const s = shows.find(x => x.id === id), ts = tiersFor(s), ti = Math.min(state.ticket, ts.length - 1), t = ts[ti];
+    const total = (state.member ? t.price * 0.85 : t.price) * state.qty;
+    return `<div class="dhead" style="background:${poster(s)}"><button class="back" data-back aria-label="Back">${icon('back')}</button>
+      <div class="dtitle"><span class="pill">${s.kind}</span><h1>${s.title}</h1></div></div>
+    <div class="pad">
+      <ul class="facts"><li>${icon('cal')}<span>${isToday(s.date) ? tn(s) + ', ' : ''}${longDate(s.date)}</span></li>
+        <li>${icon('clock')}<span>Doors ${s.doors} · Music ${s.time}</span></li>
+        <li>${icon('pin')}<span>${s.venue}, Buffalo, NY · ${s.ages}</span></li></ul>
+      <h3 class="sub">Lineup</h3><div class="lineup">${s.acts.map(a => `<span>${a}</span>`).join('')}</div>
+      <h3 class="sub">Ticket options</h3>
+      ${ts.map((x, i) => `<button class="tier ${x.c} ${i === ti ? 'on' : ''}" data-ticket="${i}"><span><b>${x.name}</b><small>${x.desc}</small></span><strong>${x.price ? money(x.price) : 'Free'}</strong></button>`).join('')}
+      ${s.from ? `<div class="memrow"><span><b>Club member pricing</b><small>Friends and up save 15% on tickets</small></span><button class="switch ${state.member ? 'on' : ''}" data-member aria-label="Club member pricing" aria-pressed="${state.member}"><i></i></button></div>` : ''}
+      <div class="qty"><b>Quantity</b><span class="stepper"><button data-qty="-1" aria-label="Fewer">&minus;</button><b>${state.qty}</b><button data-qty="1" aria-label="More">+</button></span></div>
+      <div class="total"><span>Total<small>Prices include fees.</small></span><b>${total ? money(total) : 'Free'}</b></div>
+      <button class="btn block" data-toast="Mock-up only. Checkout would open here.">${s.from ? 'Continue to checkout' : 'Reserve my spot'}</button>
+    </div>`; },
+
+  artist(id){
+    const a = artists[id], f = !!state.following[id], first = a.name.split(' ')[0];
+    return `<div class="dhead short" style="background:${art(a.seed + 1, a.pal)}"><button class="back" data-back aria-label="Back">${icon('back')}</button></div>
+    <div class="pad prof">
+      <div class="avatar" style="background:${a.pal[1]}">${a.name.split(' ').map(w => w[0]).join('')}</div>
+      <h1>${a.name}</h1><p class="mutedsm">${a.role} · Buffalo, NY</p>
+      <div class="row"><button class="btn sm ${f ? 'ghost' : ''}" data-follow="${id}">${f ? 'Following' : 'Follow'}</button>
+        <button class="btn sm ghost" data-toast="A share sheet with ${first}'s personal link would open here.">Share link</button></div>
+      <div class="stats3"><span><b>${a.followers + (f ? 1 : 0)}</b>followers</span><span><b>${a.pieces}</b>pieces</span><span><b>${a.shows}</b>shows</span></div>
+      <p class="bio">${a.bio}</p>
+      <h3 class="sub">From ${first}</h3>
+      <div class="grid nopad">${a.works.map((w, i) => `<div class="item card"><div class="thumb" style="background:${art(a.seed + i * 13, a.pal)}"></div><span><b>${w[0]}</b><em>${w[1]}</em></span></div>`).join('')}</div>
+    </div>`; }
+};
+
+/* ---------- artist screens ---------- */
+const artistApp = {
+  dash(){
+    const max = 400, kp = [['Earnings','$1,248','18%'],['Profile views','6,742','24%'],['Active auctions','1',''],['Followers','412','12%']];
+    return `<div class="pad">
+      <div class="row between"><div class="wm sm">good <b>neighbor</b> club<span class="rolepill">Artist</span></div>
+        <button class="iconbtn" data-toast="Notifications would open here." aria-label="Notifications">${icon('bell')}<i class="dot"></i></button></div>
+      <p class="greet">Good ${partOfDay()},<br><b>Marisol O.</b></p>
+      <h3 class="sub" style="margin-top:6px">Your dashboard <span class="mutedsm">Last 30 days</span></h3>
+      <div class="kpis">${kp.map(k => `<div class="kpi card"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2] ? `<i>&#9650; ${k[2]}</i> vs prior 30 days` : 'Grain Elevator Bloom'}</small></div>`).join('')}</div>
+      <div class="chartcard card" role="img" aria-label="Weekly earnings for the last 8 weeks, rising from $180 to $363.">
+        <div class="row between"><b>Weekly earnings</b><span class="mutedsm">Last 8 weeks</span></div>
+        <div class="plot"><div class="gl" style="bottom:50%"><span>$200</span></div><div class="gl" style="bottom:100%"><span>$400</span></div>
+          ${weekly.map((v, i) => `<div class="col ${i === weekly.length - 1 ? 'last' : ''}" style="--h:${v / max * 100}%"><div class="bar" style="height:${v / max * 100}%"></div><span class="tip">${money(v)}</span></div>`).join('')}</div>
+        <div class="xax"><span>8 weeks ago</span><span>This week</span></div>
+      </div>
+      <h3 class="sub">Quick actions</h3>
+      <div class="qa"><button data-toast="The upload flow would start here.">${icon('upload')}Upload art</button><button data-toast="Post an update to your followers here.">${icon('megaphone')}Post update</button>
+        <button data-toast="Browse local collaborators here.">${icon('users')}Find collabs</button><button data-tab="opps">${icon('brief')}Apply to shows</button></div>
+      <div class="ref card"><span class="qr"></span><span><b>goodneighbor.example/marisol</b>Your personal link and QR code. You earn a share of every sale it sends our way.</span></div>
+    </div>`; },
+
+  opps(){ return `<div class="pad"><h1 class="ptitle">Opportunities</h1>
+    <div class="stack">${opps.map(o => { const done = !!state.applied[o.id]; return `<div class="opp card"><div class="thumb" style="background:${art(o.seed, o.pal)}"></div>
+      <div><b>${o.title}</b>${o.where} · ${o.due}<br><span class="kind">${o.kind}</span></div>
+      <button class="btn sm ${done ? 'ghost' : ''}" data-apply="${o.id}">${done ? 'Applied' : 'Apply'}</button></div>`; }).join('')}</div></div>`; },
+
+  pay(){
+    const d = new Date(NOW.getFullYear(), NOW.getMonth() + 1, 1), next = d.toLocaleDateString('en-US', { month:'long', day:'numeric' });
+    return `<div class="pad"><h1 class="ptitle">Payouts</h1>
+      <div class="paybig card"><span class="eyebrow">Next payout · ${next}</span><b>$1,248.00</b><span class="mutedsm">Paid monthly to your bank account</span></div>
+      <h3 class="sub">Where it came from <span class="mutedsm">Last 30 days</span></h3>
+      <ul class="lines">
+        <li><span>Art and merch sales<small>14 orders, after marketplace commission</small></span><b>$840.00</b></li>
+        <li><span>Ticket share<small>Iron Sessions Vol. 6, Rust Belt Beat Night</small></span><b>$212.00</b></li>
+        <li><span>Ad revenue share<small>1,930 link visits and 212 QR scans</small></span><b>$196.00</b></li>
+      </ul>
+      <div class="note card"><b>Ad revenue: the club keeps 0%.</b> Every sponsor dollar is split among participating artists, weighted by the traffic your link and QR code bring in.</div>
+      <h3 class="sub">Recent payouts</h3>
+      <ul class="lines"><li><span>Last month</span><b>$1,057.00</b></li><li><span>Two months ago</span><b>$912.00</b></li><li><span>Three months ago</span><b>$688.00</b></li></ul>
+    </div>`; }
+};
+
+/* ---------- shell ---------- */
+const TABS = {
+  fan:[['home','Home','home'],['shows','Shows','ticket'],['arts','Local Arts','palette'],['club','Club','star']],
+  artist:[['dash','Dashboard','chart'],['opps','Opportunities','brief'],['pay','Payouts','wallet']]
+};
+function render(keep){
+  const v = $('#view'), y = v.scrollTop;
+  if (keep !== true) $('#toast').classList.remove('on');
+  v.innerHTML = state.detail ? detail[state.detail.type](state.detail.id) : (state.mode === 'fan' ? fan : artistApp)[state.tab]();
+  v.scrollTop = keep === true ? y : (typeof keep === 'number' ? keep : 0);
+  $('#tabs').innerHTML = TABS[state.mode].map(t => `<button data-tab="${t[0]}" class="${!state.detail && t[0] === state.tab ? 'on' : ''}">${icon(t[2])}${t[1]}</button>`).join('');
+  document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === state.mode));
+}
+let toastTimer;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2200); }
+
+let drag = null, dragged = false;
+document.addEventListener('pointerdown', e => { const h = e.target.closest('.hscroll'); if (h && e.pointerType === 'mouse') drag = { h, x:e.clientX, l:h.scrollLeft, moved:false }; });
+document.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) drag.moved = true; if (drag.moved) drag.h.scrollLeft = drag.l - dx; });
+document.addEventListener('pointerup', () => { if (drag && drag.moved){ dragged = true; setTimeout(() => { dragged = false; }, 0); } drag = null; });
+document.addEventListener('click', e => {
+  if (dragged) return;
+  const t = e.target.closest('[data-mode],[data-tab],[data-show],[data-artist],[data-back],[data-filter],[data-arts],[data-ticket],[data-member],[data-qty],[data-tier],[data-bid],[data-follow],[data-apply],[data-toast]');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.mode){ state.mode = d.mode; state.tab = TABS[d.mode][0][0]; state.detail = null; render(); }
+  else if (d.tab){ state.tab = d.tab; state.detail = null; render(); }
+  else if (d.show){ if (!state.detail) state.saved = $('#view').scrollTop; state.detail = { type:'show', id:d.show }; state.ticket = 0; state.qty = 1; render(); }
+  else if (d.artist){ if (!state.detail) state.saved = $('#view').scrollTop; state.detail = { type:'artist', id:d.artist }; render(); }
+  else if ('back' in d){ state.detail = null; render(state.saved); }
+  else if (d.filter){ state.filter = d.filter; render(true); }
+  else if (d.arts){ state.artsTab = d.arts; render(true); }
+  else if (d.ticket){ state.ticket = +d.ticket; render(true); }
+  else if ('member' in d){ state.member = !state.member; render(true); }
+  else if (d.qty){ state.qty = Math.min(8, Math.max(1, state.qty + (+d.qty))); render(true); }
+  else if (d.tier){ state.tier = d.tier; render(true); }
+  else if (d.bid){ state.bids[d.bid] = (state.bids[d.bid] || 0) + 25; render(true); toast('Bid placed. You are the high bidder. (Mock-up only)'); }
+  else if (d.follow){ state.following[d.follow] = !state.following[d.follow]; render(true); }
+  else if (d.apply){ if (!state.applied[d.apply]){ state.applied[d.apply] = true; render(true); toast('Application sent. (Mock-up only)'); } }
+  else if (d.toast){ toast(d.toast); }
+});
+setInterval(() => document.querySelectorAll('[data-ends]').forEach(el => { el.textContent = left(+el.dataset.ends); }), 15000);
+$('#clock').textContent = NOW.toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' }).replace(/\s?[AP]M/, '');
+render();
+</script>
+</body>
+</html>
